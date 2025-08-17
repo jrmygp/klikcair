@@ -1,10 +1,19 @@
 package main
 
-import "klikcair/config"
+import (
+	"klikcair/config"
+	userController "klikcair/controllers"
+	userRepository "klikcair/repositories/user"
+	userService "klikcair/services/user"
+)
 
 func main() {
-	config.DatabaseConnection()
+	db := config.DatabaseConnection()
 
-	router := config.NewRouter()
+	repository := userRepository.NewRepository(db)
+	service := userService.NewService(repository)
+	controller := userController.NewController(service)
+
+	router := config.NewRouter(controller)
 	router.Run(":8080")
 }

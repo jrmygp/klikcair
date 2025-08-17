@@ -2,6 +2,7 @@ package config
 
 import (
 	"fmt"
+	"klikcair/models"
 	"os"
 
 	"github.com/joho/godotenv"
@@ -29,7 +30,7 @@ func DatabaseConnection() *gorm.DB {
 		panic(err)
 	}
 
-	db.AutoMigrate()
+	db.AutoMigrate(models.User{}, models.Transaction{})
 
 	return db
 }
