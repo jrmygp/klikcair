@@ -2,6 +2,7 @@ package userService
 
 import (
 	"errors"
+	"fmt"
 	"klikcair/models"
 	userRepository "klikcair/repositories/user"
 	"klikcair/requests"
@@ -46,6 +47,10 @@ func (s *service) Create(userRequest requests.UserRequest) (models.User, error) 
 }
 
 func (s *service) DepositBalance(transactionRequest requests.BalanceRequest) (models.Transaction, error) {
+	if transactionRequest.Amount < 0 {
+		return models.Transaction{}, fmt.Errorf("amount cannot be negative")
+	}
+
 	user, err := s.repository.FindByID(transactionRequest.UserID)
 	if err != nil {
 		return models.Transaction{}, err
@@ -67,6 +72,9 @@ func (s *service) DepositBalance(transactionRequest requests.BalanceRequest) (mo
 }
 
 func (s *service) DeductBalance(transactionRequest requests.BalanceRequest) (models.Transaction, error) {
+	if transactionRequest.Amount < 0 {
+		return models.Transaction{}, fmt.Errorf("amount cannot be negative")
+	}
 	user, err := s.repository.FindByID(transactionRequest.UserID)
 	if err != nil {
 		return models.Transaction{}, err
