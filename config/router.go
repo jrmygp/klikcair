@@ -1,13 +1,13 @@
 package config
 
 import (
-	userController "klikcair/controllers"
+	controller "klikcair/controllers"
 
 	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
 )
 
-func NewRouter(userController *userController.UserController) *gin.Engine {
+func NewRouter(userController *controller.UserController, transactionController *controller.TransactionController) *gin.Engine {
 	router := gin.Default()
 
 	router.Use(cors.New(cors.Config{
@@ -22,7 +22,12 @@ func NewRouter(userController *userController.UserController) *gin.Engine {
 	v1.GET("/users/:id", userController.FindUserByID)
 	v1.POST("/users", userController.CreateUser)
 	v1.POST("/deposit", userController.DepositBalance)
-	v1.POST("/deduct", userController.DeductBalance)
+
+	// Withdraw API
+	v1.POST("/withdraw", userController.DeductBalance)
+
+	// Balance Inquiry API
+	v1.GET("/inquiry/:id", transactionController.FindByUserID)
 
 	return router
 }

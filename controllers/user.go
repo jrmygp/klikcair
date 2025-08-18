@@ -1,4 +1,4 @@
-package userController
+package controller
 
 import (
 	"klikcair/models"
@@ -14,7 +14,7 @@ type UserController struct {
 	service userService.UserService
 }
 
-func NewController(service userService.UserService) *UserController {
+func NewUserController(service userService.UserService) *UserController {
 	return &UserController{service}
 }
 

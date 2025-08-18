@@ -59,6 +59,7 @@ func (s *service) DepositBalance(transactionRequest requests.BalanceRequest) (mo
 		ID:     uuid.NewString(),
 		UserID: transactionRequest.UserID,
 		Amount: transactionRequest.Amount,
+		Type:   "deposit",
 	}
 
 	newTransaction, err := s.repository.DepositBalance(user, transaction)
@@ -79,6 +80,7 @@ func (s *service) DeductBalance(transactionRequest requests.BalanceRequest) (mod
 		ID:     uuid.NewString(),
 		UserID: transactionRequest.UserID,
 		Amount: transactionRequest.Amount,
+		Type:   "withdraw",
 	}
 
 	newTransaction, err := s.repository.DepositBalance(user, transaction)
