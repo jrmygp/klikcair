@@ -35,6 +35,9 @@ func (s *service) FindByID(ID string) (models.User, error) {
 }
 
 func (s *service) Create(userRequest requests.UserRequest) (models.User, error) {
+	if userRequest.Balance < 0 {
+		return models.User{}, fmt.Errorf("balance cannot be negative")
+	}
 
 	user := models.User{
 		Username: userRequest.Username,
