@@ -1,7 +1,7 @@
 package requests
 
 type UserRequest struct {
-	Balance  float64 `json:"balance" binding:"required"`
+	Balance  float64 `json:"balance"`
 	Username string  `json:"username" binding:"required"`
 }
 
